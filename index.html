@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>XTBox R79 · 蓝牙连接检查</title>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script defer src="./assets/ble.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-inner"><span class="brand"><span class="signal" aria-hidden="true"><i></i><i></i><i></i></span>XTBox <b>R79</b></span><span class="mode">只读模式</span></div>
+</header>
+<main>
+  <div class="intro"><p class="kicker" lang="en">WEB BLUETOOTH</p><h1>蓝牙连接检查</h1>
+    <p>在 iPhone 15 Pro Max 上用 Bluefy 选择盒子，查看浏览器可见的 GATT 服务与特征。</p></div>
+  <noscript><p class="notice">请在 Bluefy 中启用 JavaScript 后重新打开此页。当前无法选择蓝牙设备。</p></noscript>
+  <section aria-labelledby="linkTitle">
+    <div class="heading"><span class="num" aria-hidden="true">01</span><h2 id="linkTitle">连接盒子</h2></div>
+    <dl class="facts"><div><dt>安全上下文</dt><dd id="secure">待检测</dd></div>
+      <div><dt>蓝牙接口</dt><dd id="api">待检测</dd></div>
+      <div><dt>连接状态</dt><dd id="state" role="status" aria-live="polite">未连接</dd></div></dl>
+    <div class="actions"><button type="button" class="primary" id="choose" disabled>选择盒子并连接</button><button type="button" id="disconnect" disabled>断开连接</button></div>
+    <p class="hint">点击后会打开蓝牙设备选择器。仅选择自己的盒子，可随时取消或断开。</p>
+  </section>
+  <section aria-labelledby="deviceTitle">
+    <div class="heading"><span class="num" aria-hidden="true">02</span><h2 id="deviceTitle">设备状态与特征</h2></div>
+    <dl class="facts"><div><dt>硬件型号</dt><dd>未知</dd></div><div><dt>MCU / Bootloader 版本</dt><dd>未知</dd></div></dl>
+    <h3>GATT 服务与特征</h3><div id="gatt" class="output" aria-live="polite">连接后显示浏览器允许访问的项目。</div>
+    <p class="hint">页面仅列出服务、特征及其属性。未执行版本查询、特征值读取或通知订阅。</p>
+  </section>
+  <section aria-labelledby="fwTitle">
+    <div class="heading"><span class="num" aria-hidden="true">03</span><h2 id="fwTitle">固件信息</h2></div>
+    <p class="filename"><code>mcu_1.1.49_dialcompat.bin</code></p>
+    <dl class="facts"><div><dt>候选文件大小</dt><dd>53,816 字节</dd></div><div><dt>当前设备适配</dt><dd>未知</dd></div></dl>
+    <details><summary>查看已有文件摘要</summary><p class="hash"><span>SHA-256</span><code>13ed28fabef368a42698fb3494ad640fe88a1b12cc6f8ea41d0a9c791bca2a08</code></p></details>
+    <p class="hint">以上来自本地既有校验记录。网站未提供固件文件，也未读取设备上已安装的固件。</p>
+  </section>
+  <section aria-labelledby="writeTitle">
+    <div class="heading"><span class="num" aria-hidden="true">04</span><h2 id="writeTitle">刷写与设备设置</h2><span class="locked">已禁用</span></div>
+    <p>设备身份和升级协议尚未验证。此页未提供 OTA 写入、开关修改或 CAN 控制功能。</p>
+    <button type="button" disabled>开始刷写</button>
+  </section>
+  <section aria-labelledby="logTitle">
+    <div class="heading"><span class="num" aria-hidden="true">05</span><h2 id="logTitle">诊断日志</h2></div>
+    <p class="hint">仅在当前页面显示连接过程。不会保存或上传日志。</p><div id="log" class="output log" role="log" aria-live="polite"></div>
+    <button id="clear" type="button">清空日志</button>
+  </section>
+</main>
+<footer>XTBox R79 <span aria-hidden="true">/</span> Web Bluetooth · 只读版</footer>
+</body></html>
